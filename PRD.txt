@@ -1,0 +1,226 @@
+# PRODUCT REQUIREMENT DOCUMENT (PRD)
+
+**Project Name:** Toolday.org (All-in-One Utility Platform)
+**Version:** 3.0.0 (Full Stack React & PHP Edition)
+**Author:** Ahmad Nadhif Muhajir, S.Kom.
+**Date:** 8 Juni 2026
+**Architecture:** Monorepo (Client: React.js SPA | API: PHP)
+
+---
+
+## 1. Arsitektur Sistem & Spesifikasi Teknologi
+
+Untuk memastikan kecepatan akses pengguna dan kemudahan pengelolaan kode (bersih dan modular), proyek Toolday.org menggunakan arsitektur terpisah antara antarmuka dan pemrosesan data.
+
+### 1.1 Struktur Root Direktori (Monorepo)
+
+Proyek dibagi menjadi dua folder utama di dalam *root*:
+
+1. `/client/`: Berisi kode React.js (menggunakan Vite untuk *build tool* agar super cepat).
+2. `/api/`: Berisi skrip PHP murni (PHP 8.x) dengan pendekatan *folder per menu* untuk *endpoint* pemrosesan spesifik.
+
+### 1.2 Frontend (React.js)
+
+* **Routing:** Menggunakan `react-router-dom` dengan `HashRouter` (`/#/`). Ini memastikan ketika pengguna me-*refresh* halaman spesifik, server statis tidak akan mengembalikan eror 404, dan *state* aplikasi tetap sempurna.
+* **Code Splitting:** Wajib menggunakan `React.lazy()` dan `<Suspense>` untuk setiap file halaman (`pages/`). Skrip *tool* grafis hanya akan dimuat jika pengguna membuka halaman tersebut, memastikan beban muat awal (*initial load*) sangat ringan.
+* **SEO & Sub-Navbar:** Karena `HashRouter` kurang optimal dirayapi secara *default*, SEO diatasi dengan **Sub-Navbar Khusus** yang dirender statis di dalam komponen `<Header/>`. Sub-navbar ini berisi *link* teks eksplisit yang memetakan seluruh nama halaman/menu, sehingga *bot* perayap Google dapat mengindeks setiap *tool* dengan jelas.
+* **Ikonografi:** Menghapus seluruh penggunaan emoji manual. UI secara eksklusif menggunakan pustaka `lucide-react` atau `react-icons` (format SVG sebaris) agar tajam di semua resolusi dan dapat dikustomisasi warnanya melalui CSS.
+
+### 1.3 Backend (PHP)
+
+* Fokus utama pemrosesan adalah menggunakan *library* PHP bawaan (seperti GD/Imagick untuk gambar) atau *library* pihak ketiga via Composer.
+* **Batasan Sistem:** Jika suatu pemrosesan terbukti tidak mampu ditangani oleh ekosistem PHP murni (contoh: pemotongan video tingkat lanjut yang butuh FFmpeg *binary*, atau AI *Background Removal* tanpa *external* API), maka *endpoint* API akan merespons dengan status spesifik yang memicu komponen UI **"Coming Soon"** di sisi React.
+
+---
+
+## 2. Struktur Direktori Standar
+
+### 2.1 Struktur Folder `/client/` (React.js)
+
+```text
+/client/src/
+├── assets/         (Logo, file CSS global)
+├── components/     (Komponen UI yang dipakai ulang)
+│   ├── Header.jsx  (Termasuk Sub-Navbar SEO)
+│   ├── Sidebar.jsx
+│   ├── ToolCard.jsx
+│   └── ModalComingSoon.jsx
+├── pages/          (Folder dipisah per kategori, dipanggil via React.lazy)
+│   ├── DocumentTools/
+│   ├── MediaTools/
+│   ├── VideoAudioTools/
+│   ├── DeveloperTools/
+│   └── GeneratorTools/
+├── routes/         (Konfigurasi HashRouter)
+└── utils/          (Fungsi JS murni pembantu)
+
+```
+
+### 2.2 Struktur Folder `/api/` (PHP)
+
+Setiap alat yang butuh *backend* memiliki foldernya sendiri.
+
+```text
+/api/
+├── document-convert/
+│   ├── pdf-to-word.php
+│   └── ...
+├── media-process/
+│   ├── image-converter.php
+│   └── ...
+├── network/
+│   ├── get-ip.php
+│   └── ...
+└── config.php      (Konfigurasi CORS dan Header JSON global)
+
+```
+
+---
+
+## 3. Daftar Lengkap Menu, Routing, dan Status Backend
+
+Bagian ini memuat seluruh fitur secara utuh tanpa ada yang disembunyikan atau dijadikan contoh, lengkap dengan ikon, jalur *routing* React, dan penanganan PHP-nya.
+
+### 3.1 Kategori Dokumen & Teks (Document & Text Tools)
+
+**Komponen Sub-Navbar:** `<Icon.FileText/> Alat Dokumen`
+
+| React Hash Route | Nama Alat / UI Text | Pemrosesan (JS / PHP) | Status / Library PHP |
+| --- | --- | --- | --- |
+| `/#/document/pdf-to-word` | PDF ke Word | **API PHP** | *Coming Soon* (Keterbatasan konversi murni PHP) |
+| `/#/document/word-to-pdf` | Word ke PDF | **API PHP** | Menggunakan `tecnickcom/tcpdf` atau `mpdf` |
+| `/#/document/excel-to-pdf` | Excel ke PDF | **API PHP** | Menggunakan `phpoffice/phpspreadsheet` -> PDF |
+| `/#/document/ppt-to-pdf` | PPT ke PDF | **API PHP** | *Coming Soon* (PHP murni sulit render PPTX) |
+| `/#/document/txt-to-pdf` | Text ke PDF | **API PHP** | Menggunakan FPDF bawaan |
+| `/#/document/url-to-pdf` | Web ke Dokumen | **API PHP** | *Coming Soon* (Butuh *headless browser* eksternal) |
+| `/#/document/paraphrase` | Parafrase Teks | **React JS** | Logika manipulasi *string array* / sinonim lokal |
+| `/#/document/spinner` | Artikel Spinner | **React JS** | Logika manipulasi *string* di komponen |
+| `/#/document/word-count` | Penghitung Kata | **React JS** | `text.split().length` di dalam *state* React |
+| `/#/document/case-convert` | Case Converter | **React JS** | Manipulasi *string* JavaScript (`toUpperCase()`) |
+
+### 3.2 Kategori Media & Grafis (Media & Graphic Tools)
+
+**Komponen Sub-Navbar:** `<Icon.Image/> Alat Media`
+
+| React Hash Route | Nama Alat / UI Text | Pemrosesan (JS / PHP) | Status / Library PHP |
+| --- | --- | --- | --- |
+| `/#/media/jpg-to-png` | JPG ke PNG | **API PHP** | Menggunakan PHP GD `imagepng()` |
+| `/#/media/png-to-jpg` | PNG ke JPG | **API PHP** | Menggunakan PHP GD `imagejpeg()` |
+| `/#/media/webp-to-jpg` | WebP ke JPG | **API PHP** | Menggunakan PHP GD `imagecreatefromwebp()` |
+| `/#/media/remove-bg` | Hapus Background | **API PHP** | *Coming Soon* (PHP butuh model AI eksternal) |
+| `/#/media/color-picker` | Pick Color | **React JS** | Menggunakan Web API `EyeDropper` |
+| `/#/media/img-to-color` | Image to Color | **React JS** | Membaca matriks piksel HTML5 Canvas |
+
+### 3.3 Kategori Audio & Video (Video & Audio Tools)
+
+**Komponen Sub-Navbar:** `<Icon.Video/> Alat Video & Audio`
+
+| React Hash Route | Nama Alat / UI Text | Pemrosesan (JS / PHP) | Status / Library PHP |
+| --- | --- | --- | --- |
+| `/#/media/dl-video` | Download Video (Satuan) | **API PHP** | Ekstraksi CURL *endpoint* publik (YT/IG) |
+| `/#/media/dl-mass` | Download Video (Massal) | **API PHP** | Ekstraksi antrean CURL (*cURL multi_exec*) |
+| `/#/media/dl-audio` | Download Audio | **API PHP** | CURL URL publik |
+| `/#/media/cutter-vid` | Video Cutter | **API PHP** | *Coming Soon* (Butuh ekstensi FFmpeg) |
+| `/#/media/cutter-aud` | Audio Cutter | **API PHP** | *Coming Soon* (Butuh pemrosesan *binary* audio) |
+| `/#/media/vid-to-aud` | Video to Audio | **API PHP** | *Coming Soon* (Butuh ekstensi FFmpeg) |
+| `/#/media/aud-to-aud` | Convert Audio Format | **API PHP** | *Coming Soon* (Keterbatasan format audio di PHP) |
+
+### 3.4 Kategori Developer & Network (Developer Tools)
+
+**Komponen Sub-Navbar:** `<Icon.Code/> Alat Developer`
+
+| React Hash Route | Nama Alat / UI Text | Pemrosesan (JS / PHP) | Status / Library PHP |
+| --- | --- | --- | --- |
+| `/#/dev/json-preview` | JSON Preview & Format | **React JS** | `JSON.stringify(data, null, 2)` pada komponen |
+| `/#/dev/base64-encode` | Base64 Encode/Decode | **React JS** | `btoa()` dan `atob()` dalam *state* React |
+| `/#/dev/url-encode` | URL Encode/Decode | **React JS** | `encodeURIComponent()` |
+| `/#/dev/ip-check` | Cek IP & Lokasi | **API PHP** | `$_SERVER['REMOTE_ADDR']` & API Geolocation IP |
+| `/#/dev/user-agent` | Cek User Agent | **API PHP** | Membaca `$_SERVER['HTTP_USER_AGENT']` |
+
+### 3.5 Kategori Kalkulator Spesifik (Calculators)
+
+**Komponen Sub-Navbar:** `<Icon.Calculator/> Kalkulator Canggih`
+
+| React Hash Route | Nama Alat / UI Text | Pemrosesan (JS / PHP) | Status / Library PHP |
+| --- | --- | --- | --- |
+| `/#/calc/scientific` | Kalkulator Saintifik | **React JS** | Komponen UI penuh + *library* `math.js` |
+| `/#/calc/binary` | Kalkulator Biner | **React JS** | Komponen dengan filter *input* `0` dan `1` saja |
+| `/#/calc/hex` | Kalkulator Hexadesimal | **React JS** | Parsing dengan basis *radix* 16 |
+| `/#/calc/base-conv` | Konverter Basis Angka | **React JS** | Fitur konversi instan di antarmuka klien |
+
+### 3.6 Kategori Generator Interaktif (Generators)
+
+**Komponen Sub-Navbar:** `<Icon.Zap/> Generator Data`
+
+| React Hash Route | Nama Alat / UI Text | Pemrosesan (JS / PHP) | Status / Library PHP |
+| --- | --- | --- | --- |
+| `/#/gen/qr-text` | QR Code Teks/URL/WiFi | **React JS** | Pustaka `qrcode.react` (Render langsung ke Canvas) |
+| `/#/gen/password` | Password Generator | **React JS** | Kombinasi *Math.random()* + filter *checkbox* UI |
+| `/#/gen/random-num` | Acak Angka | **React JS** | *Input* batas Min dan Max pada *state* |
+| `/#/gen/team-maker` | Buat Tim (By Name/Num) | **React JS** | Algoritma *Fisher-Yates Shuffle* dalam *array* |
+| `/#/gen/spinner` | Spinner / Roda Putar | **React JS** | Animasi CSS terhubung dengan *state* React |
+
+---
+
+## 4. Standar UI/UX, Alur Kerja, dan Clean Code React
+
+### 4.1 Prinsip Desain (Kecepatan dan Minimalisme)
+
+1. **Tanpa Refresh (SPA):** Transisi perpindahan dari "Word Count" ke "PDF to Word" terjadi seketika (*instant*). *Header* dan *Sidebar* tidak dirender ulang, hanya isi tengah kontainer (`<Outlet/>` dari React Router) yang berubah.
+2. **Tata Letak (Layout):**
+* Menggunakan *CSS Flexbox* dan *Grid* standar.
+* Warna: Dominasi biru (`#0F52BA`) untuk aksi utama, latar belakang `#FAFAFA` murni.
+* *Input File:* Semua antarmuka konversi dokumen/media dilengkapi dengan area *Drag & Drop* besar dan jelas.
+
+
+3. **Manajemen State Bersih (*Clean Code*):**
+* Aplikasi tidak menggunakan Redux yang memberatkan. Cukup menggunakan `useState` dan `useEffect` untuk lokal komponen alat tersebut, memastikan memori *browser* dibersihkan saat halaman diganti (*component unmount*).
+
+
+
+### 4.2 Alur Komunikasi React ke PHP (Fetch API)
+
+Setiap komponen alat yang memerlukan pemrosesan *backend* (contoh: Konversi Gambar) wajib menggunakan standar `fetch` asinkron dengan penanganan eror yang baik.
+
+* Pengguna memilih file -> React memvalidasi ekstensi dan ukuran di sisi klien (agar server aman) -> Tampil `<LoadingSpinner/>` -> File dikirim via `FormData` ke `/api/media-process/image-converter.php`.
+* PHP merespons. Jika respons adalah *binary file*, React akan membuat URL sementara (`URL.createObjectURL`) dan memicu unduhan otomatis.
+* **Jika PHP tidak mendukung:** PHP melempar JSON `{"status": "unsupported", "message": "Fitur dalam tahap pengembangan."}` -> React menangkap ini dan merender `<ModalComingSoon/>`.
+
+### 4.3 Standar Komponen Modal Coming Soon (React)
+
+Dibuat sebagai komponen portal atau diikat pada komponen akar teratas agar menutupi seluruh layar, tidak terkurung oleh *overflow* CSS.
+
+```jsx
+// Simulasi kerangka komponen di React (Clean Code)
+import { AlertTriangle, X } from 'lucide-react';
+
+export default function ComingSoonModal({ isOpen, onClose, message }) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-navy-900/60 flex items-center justify-center z-50">
+      <div className="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md">
+        <div className="flex justify-between items-center border-b pb-3 border-blue-100">
+          <div className="flex items-center gap-2 text-tech-blue">
+            <AlertTriangle size={24} />
+            <h3 className="font-bold text-lg">Pemberitahuan Sistem</h3>
+          </div>
+          <button onClick={onClose} className="text-gray-400 hover:text-red-500">
+            <X size={20} />
+          </button>
+        </div>
+        <div className="py-5 text-center text-gray-600">
+          <p>{message || "Pemrosesan backend untuk modul ini menggunakan PHP murni sedang dalam perancangan. Silakan nantikan pembaruannya!"}</p>
+        </div>
+        <button 
+          onClick={onClose} 
+          className="w-full bg-tech-blue text-white py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+        >
+          Mengerti
+        </button>
+      </div>
+    </div>
+  );
+}
+
+```
