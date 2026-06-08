@@ -27,8 +27,8 @@ export default function UrlEncode() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">URL Encode/Decode</h1>
-      <p className="text-gray-500 mb-6">Encode atau decode string URL menggunakan encodeURIComponent.</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">URL Encoder & Decoder Online</h1>
+      <p className="text-gray-500 mb-6">Lakukan URL Encoding (percent-encoding) untuk menyandikan karakter spesial dalam link URL website.</p>
 
       <div className="flex gap-3 mb-4">
         <button onClick={() => setMode('encode')} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${mode === 'encode' ? 'bg-tech-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>Encode</button>

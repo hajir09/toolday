@@ -54,8 +54,8 @@ export default function UserAgent() {
 
   return (
     <div className="max-w-xl mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">Cek User Agent</h1>
-      <p className="text-gray-500 mb-6">Lihat informasi browser dan perangkat Anda.</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Cek User Agent Browser</h1>
+      <p className="text-gray-500 mb-6">Lihat data lengkap User-Agent, versi browser, OS, dan informasi device Anda yang terekam oleh web.</p>
 
       {loading ? (
         <div className="flex justify-center py-20"><Loader2 size={32} className="animate-spin text-tech-blue" /></div>

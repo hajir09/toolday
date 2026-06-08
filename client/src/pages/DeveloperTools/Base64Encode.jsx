@@ -30,8 +30,8 @@ export default function Base64Encode() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">Base64 Encode/Decode</h1>
-      <p className="text-gray-500 mb-6">Encode atau decode teks menggunakan algoritma Base64.</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Base64 Encoder & Decoder</h1>
+      <p className="text-gray-500 mb-6">Konversi teks string atau data ke format Base64 dan sebaliknya secara aman di browser klien.</p>
 
       <div className="flex gap-3 mb-4">
         <button onClick={() => setMode('encode')} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${mode === 'encode' ? 'bg-tech-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>Encode</button>

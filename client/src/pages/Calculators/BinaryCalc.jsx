@@ -34,8 +34,8 @@ export default function BinaryCalc() {
 
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">Kalkulator Biner</h1>
-      <p className="text-gray-500 mb-6">Hitung operasi aritmatika menggunakan bilangan biner (0 dan 1).</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Kalkulator Biner (Operasi Bitwise)</h1>
+      <p className="text-gray-500 mb-6">Lakukan operasi penjumlahan, pengurangan, AND, OR, XOR, dan bitwise shift pada angka biner (basis 2).</p>
 
       <div className="bg-white p-6 rounded-2xl shadow border space-y-4">
         <div>

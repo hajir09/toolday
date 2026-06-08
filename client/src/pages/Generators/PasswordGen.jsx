@@ -46,8 +46,8 @@ export default function PasswordGen() {
 
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">Password Generator</h1>
-      <p className="text-gray-500 mb-6">Buat kata sandi acak yang kuat dan aman.</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Pembuat Password Acak Kuat (Password Generator)</h1>
+      <p className="text-gray-500 mb-6">Hasilkan kata sandi (password) acak yang sangat kuat, aman, dan sulit diretas untuk mengamankan berbagai akun online Anda.</p>
 
       <div className="bg-white p-6 rounded-2xl shadow border space-y-5">
         {password && (

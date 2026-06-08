@@ -45,8 +45,8 @@ export default function IpCheck() {
 
   return (
     <div className="max-w-xl mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">Cek IP & Lokasi</h1>
-      <p className="text-gray-500 mb-6">Lihat alamat IP publik dan informasi lokasi Anda.</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Cek IP Address Saya (My IP Lookup)</h1>
+      <p className="text-gray-500 mb-6">Ketahui Alamat IP publik Anda, lokasi ISP, negara, dan detail koneksi jaringan internet Anda saat ini.</p>
 
       {loading ? (
         <div className="flex justify-center items-center py-20"><Loader2 size={32} className="animate-spin text-tech-blue" /></div>

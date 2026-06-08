@@ -8,7 +8,8 @@ export default function WordCount() {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Word Count Tool</h1>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Penghitung Kata & Karakter Online Cepat</h1>
+      <p className="text-gray-500 mb-6">Hitung jumlah kata, karakter, kalimat, paragraf, dan estimasi waktu baca dari teks Anda secara akurat dan real-time. Cocok untuk penulis, jurnalis, dan pelajar.</p>
       <textarea
         className="w-full h-64 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-tech-blue focus:border-transparent outline-none resize-none"
         placeholder="Type or paste your text here..."

@@ -33,7 +33,7 @@ export default function HexCalc() {
   return (
     <div className="max-w-md mx-auto">
       <h1 className="text-2xl font-bold mb-2 text-gray-800">Kalkulator Hexadesimal</h1>
-      <p className="text-gray-500 mb-6">Hitung operasi aritmatika menggunakan bilangan heksadesimal (basis 16).</p>
+      <p className="text-gray-500 mb-6">Kalkulator khusus untuk menghitung operasi aritmatika pada angka berformat Hexadesimal (basis 16).</p>
 
       <div className="bg-white p-6 rounded-2xl shadow border space-y-4">
         <div>

@@ -21,8 +21,8 @@ export default function CaseConvert() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">Case Converter</h1>
-      <p className="text-gray-500 mb-6">Ubah kapitalisasi teks menjadi berbagai format.</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Pengubah Huruf Besar/Kecil (Case Converter)</h1>
+      <p className="text-gray-500 mb-6">Ubah teks menjadi UPPERCASE, lowercase, Title Case, atau aLTeRnAtInG cAsE dengan sekali klik tanpa aplikasi tambahan.</p>
       <textarea className="w-full min-h-[180px] p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 outline-none resize-none mb-4" placeholder="Ketik atau tempel teks..." value={text} onChange={(e) => setText(e.target.value)} />
       <div className="flex flex-wrap gap-2 mb-4">
         {conversions.map(conv => (

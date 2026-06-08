@@ -18,7 +18,8 @@ export default function RandomNum() {
 
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Random Number Generator</h1>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Generator Angka Acak (Random Number Picker)</h1>
+      <p className="text-gray-500 mb-6">Acak dan pilih nomor acak dalam rentang nilai tertentu. Sangat berguna untuk undian, giveaway, atau game.</p>
       <div className="bg-white p-6 rounded-lg shadow border">
         <div className="flex gap-4 mb-6">
           <div className="flex-1">

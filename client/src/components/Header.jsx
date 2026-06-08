@@ -1,24 +1,35 @@
-import { Link, useLocation } from 'react-router-dom';
-import {
-  FileText, Image as ImageIcon, Video, Code, Calculator, Zap,
-  Wrench, Menu, X
-} from 'lucide-react';
-import { useState } from 'react';
+import { Link, useLocation, useParams, useNavigate } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import logoImg from '../assets/img/logo-toolday.png';
+import { menuData } from './Sidebar';
 
-const navLinks = [
-  { to: '/document/word-count', icon: FileText, label: 'Alat Dokumen', color: 'text-blue-600 bg-blue-50 hover:bg-blue-100', activeColor: 'bg-blue-600 text-white shadow-md shadow-blue-200', prefix: '/document' },
-  { to: '/media/color-picker', icon: ImageIcon, label: 'Alat Media', color: 'text-purple-600 bg-purple-50 hover:bg-purple-100', activeColor: 'bg-purple-600 text-white shadow-md shadow-purple-200', prefix: '/media' },
-  { to: '/media/dl-video', icon: Video, label: 'Video & Audio', color: 'text-rose-600 bg-rose-50 hover:bg-rose-100', activeColor: 'bg-rose-600 text-white shadow-md shadow-rose-200', prefix: '/media/dl' },
-  { to: '/dev/json-preview', icon: Code, label: 'Developer', color: 'text-emerald-600 bg-emerald-50 hover:bg-emerald-100', activeColor: 'bg-emerald-600 text-white shadow-md shadow-emerald-200', prefix: '/dev' },
-  { to: '/calc/scientific', icon: Calculator, label: 'Kalkulator', color: 'text-amber-600 bg-amber-50 hover:bg-amber-100', activeColor: 'bg-amber-600 text-white shadow-md shadow-amber-200', prefix: '/calc' },
-  { to: '/gen/random-num', icon: Zap, label: 'Generator', color: 'text-cyan-600 bg-cyan-50 hover:bg-cyan-100', activeColor: 'bg-cyan-600 text-white shadow-md shadow-cyan-200', prefix: '/gen' },
-];
-
-export default function Header() {
+export default function Header({ toggleSidebar, isSidebarOpen }) {
   const location = useLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang } = useParams();
+  const navigate = useNavigate();
 
-  const isActivePrefix = (prefix) => location.pathname.startsWith(prefix);
+  const switchLanguage = (newLang) => {
+    // Ganti routing misalnya dari /id/doc ke /en/doc
+    const currentPath = location.pathname;
+    const newPath = currentPath.replace(`/${lang}`, `/${newLang}`);
+    
+    // Ganti cookie untuk Google Translate
+    document.cookie = `googtrans=/id/${newLang}; path=/`;
+    document.cookie = `googtrans=/id/${newLang}; domain=${window.location.hostname}; path=/`;
+    
+    // Force reload agar Google Translate memuat ulang terjemahan dengan cookie baru
+    window.location.href = window.location.origin + window.location.pathname + "#" + newPath;
+    window.location.reload();
+  };
+
+  // Cari kategori yang sedang aktif berdasarkan path saat ini
+  let activeCategoryData = null;
+  for (const group of menuData) {
+    if (group.items.some(item => location.pathname === `/${lang}${item.to}`)) {
+      activeCategoryData = group;
+      break;
+    }
+  }
 
   return (
     <header className="bg-white/80 backdrop-blur-md border-b border-gray-200/60 sticky top-0 z-30">
@@ -26,41 +37,64 @@ export default function Header() {
       <div className="px-5 py-3 flex justify-between items-center">
         <div className="flex items-center gap-3">
           {/* Mobile hamburger */}
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden p-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          <button onClick={toggleSidebar} className="md:hidden p-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
+            {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-sm md:hidden">
-              <Wrench size={16} className="text-white" />
+            <div className="w-8 h-8 flex items-center justify-center md:hidden shrink-0">
+              <img src={logoImg} alt="Toolday Logo" className="w-full h-full object-contain drop-shadow-sm" />
             </div>
-            <h2 className="text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent">
+            <Link to={`/${lang}`} className="text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
               Toolday.org
-            </h2>
+            </Link>
           </div>
         </div>
-        <a href="https://toolday.org" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-400 hover:text-gray-600 transition-colors hidden sm:block">
-          toolday.org
-        </a>
+        
+        <div className="flex items-center gap-4">
+          {/* Language Switcher */}
+          <div className="bg-gray-100 rounded-lg p-1 hidden sm:flex items-center">
+            <button 
+              onClick={() => switchLanguage('id')} 
+              className={`px-3 py-1 text-xs font-bold rounded-md transition-colors ${lang === 'id' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-400 hover:text-gray-600'}`}
+            >
+              ID
+            </button>
+            <button 
+              onClick={() => switchLanguage('en')} 
+              className={`px-3 py-1 text-xs font-bold rounded-md transition-colors ${lang === 'en' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-400 hover:text-gray-600'}`}
+            >
+              EN
+            </button>
+          </div>
+          <a href="https://toolday.org" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-400 hover:text-gray-600 transition-colors hidden sm:block">
+            toolday.org
+          </a>
+        </div>
       </div>
 
       {/* Sub-Navbar SEO — Category Quick Links */}
-      <nav className="px-5 pb-3 flex gap-2 overflow-x-auto scrollbar-none">
-        {navLinks.map(link => {
-          const Icon = link.icon;
-          const active = isActivePrefix(link.prefix);
-          return (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200
-                ${active ? link.activeColor : link.color}`}
-            >
-              <Icon size={13} />
-              {link.label}
-            </Link>
-          );
-        })}
-      </nav>
+      {activeCategoryData && (
+        <nav className="px-5 pb-3 flex gap-2 overflow-x-auto scrollbar-none">
+          {activeCategoryData.items.map(link => {
+            const Icon = link.icon;
+            const targetRoute = `/${lang}${link.to}`;
+            const active = location.pathname === targetRoute;
+            return (
+              <Link
+                key={link.to}
+                to={targetRoute}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200
+                  ${active 
+                    ? `bg-gray-800 text-white shadow-md shadow-gray-200` 
+                    : `${activeCategoryData.bgLight} ${activeCategoryData.textColor} hover:opacity-80`}`}
+              >
+                {Icon && <Icon size={13} />}
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 }

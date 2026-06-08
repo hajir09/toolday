@@ -1,11 +1,19 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import {
   FileText, Image as ImageIcon, Video, Code, Calculator, Zap,
-  ChevronDown, ChevronRight, Menu, X, Wrench
+  ChevronDown, ChevronRight, Menu, X,
+  // Sub-icons
+  RefreshCw, Shuffle, Edit3, Type, FileCode, AlignJustify, Link2,
+  Image, Layers, Palette, Droplet, Camera,
+  Monitor, Mic, Volume2, FastForward, Activity, Radio,
+  FileJson, Lock, Globe, Smartphone,
+  Binary, Hash, ArrowRightLeft,
+  QrCode, Key, ListOrdered, Users, RotateCw
 } from 'lucide-react';
+import logoImg from '../assets/img/logo-toolday.png';
 
-const menuData = [
+export const menuData = [
   {
     category: 'Dokumen & Teks',
     icon: FileText,
@@ -15,16 +23,16 @@ const menuData = [
     bgActive: 'bg-blue-100 text-blue-700',
     dotColor: 'bg-blue-400',
     items: [
-      { to: '/document/pdf-to-word', label: 'PDF ke Word' },
-      { to: '/document/word-to-pdf', label: 'Word ke PDF' },
-      { to: '/document/excel-to-pdf', label: 'Excel ke PDF' },
-      { to: '/document/ppt-to-pdf', label: 'PPT ke PDF' },
-      { to: '/document/txt-to-pdf', label: 'Text ke PDF' },
-      { to: '/document/url-to-pdf', label: 'Web ke Dokumen' },
-      { to: '/document/paraphrase', label: 'Parafrase Teks' },
-      { to: '/document/spinner', label: 'Artikel Spinner' },
-      { to: '/document/word-count', label: 'Penghitung Kata' },
-      { to: '/document/case-convert', label: 'Case Converter' },
+      { to: '/document/text-to-doc', label: 'Teks ke Dokumen', icon: FileText },
+      { to: '/document/paraphrase', label: 'Parafrase Teks', icon: RefreshCw },
+      { to: '/document/spinner', label: 'Artikel Spinner', icon: Shuffle },
+      { to: '/document/word-count', label: 'Penghitung Kata', icon: Edit3 },
+      { to: '/document/case-convert', label: 'Case Converter', icon: Type },
+      { to: '/document/markdown-html', label: 'Markdown ke HTML', icon: FileCode },
+      { to: '/document/html-markdown', label: 'HTML ke Markdown', icon: FileText },
+      { to: '/document/text-reverse', label: 'Pembalik Teks', icon: RefreshCw },
+      { to: '/document/remove-line-breaks', label: 'Hapus Line Breaks', icon: AlignJustify },
+      { to: '/document/text-to-slug', label: 'Text to Slug', icon: Link2 },
     ]
   },
   {
@@ -36,12 +44,12 @@ const menuData = [
     bgActive: 'bg-purple-100 text-purple-700',
     dotColor: 'bg-purple-400',
     items: [
-      { to: '/media/jpg-to-png', label: 'JPG ke PNG' },
-      { to: '/media/png-to-jpg', label: 'PNG ke JPG' },
-      { to: '/media/webp-to-jpg', label: 'WebP ke JPG' },
-      { to: '/media/remove-bg', label: 'Hapus Background' },
-      { to: '/media/color-picker', label: 'Pick Color' },
-      { to: '/media/img-to-color', label: 'Image to Color' },
+      { to: '/media/jpg-to-png', label: 'JPG ke PNG', icon: Image },
+      { to: '/media/png-to-jpg', label: 'PNG ke JPG', icon: Image },
+      { to: '/media/webp-to-jpg', label: 'WebP ke JPG', icon: Layers },
+      { to: '/media/color-picker', label: 'Pick Color', icon: Palette },
+      { to: '/media/img-to-color', label: 'Image to Color', icon: Droplet },
+      { to: '/media/webcam-snapshot', label: 'Webcam Snapshot', icon: Camera },
     ]
   },
   {
@@ -53,13 +61,13 @@ const menuData = [
     bgActive: 'bg-rose-100 text-rose-700',
     dotColor: 'bg-rose-400',
     items: [
-      { to: '/media/dl-video', label: 'Download Video' },
-      { to: '/media/dl-mass', label: 'Download Massal' },
-      { to: '/media/dl-audio', label: 'Download Audio' },
-      { to: '/media/cutter-vid', label: 'Video Cutter' },
-      { to: '/media/cutter-aud', label: 'Audio Cutter' },
-      { to: '/media/vid-to-aud', label: 'Video to Audio' },
-      { to: '/media/aud-to-aud', label: 'Convert Audio' },
+      { to: '/media/screen-recorder', label: 'Perekam Layar', icon: Monitor },
+      { to: '/media/voice-recorder', label: 'Perekam Suara', icon: Mic },
+      { to: '/media/text-to-speech', label: 'Text to Speech', icon: Volume2 },
+      { to: '/media/speech-to-text', label: 'Speech to Text', icon: Mic },
+      { to: '/media/video-speed', label: 'Kecepatan Video', icon: FastForward },
+      { to: '/media/audio-visualizer', label: 'Audio Visualizer', icon: Activity },
+      { to: '/media/morse-code', label: 'Sandi Morse Audio', icon: Radio },
     ]
   },
   {
@@ -71,11 +79,11 @@ const menuData = [
     bgActive: 'bg-emerald-100 text-emerald-700',
     dotColor: 'bg-emerald-400',
     items: [
-      { to: '/dev/json-preview', label: 'JSON Preview' },
-      { to: '/dev/base64-encode', label: 'Base64 Encode/Decode' },
-      { to: '/dev/url-encode', label: 'URL Encode/Decode' },
-      { to: '/dev/ip-check', label: 'Cek IP & Lokasi' },
-      { to: '/dev/user-agent', label: 'Cek User Agent' },
+      { to: '/dev/json-preview', label: 'JSON Preview', icon: FileJson },
+      { to: '/dev/base64-encode', label: 'Base64 Encode/Decode', icon: Lock },
+      { to: '/dev/url-encode', label: 'URL Encode/Decode', icon: Link2 },
+      { to: '/dev/ip-check', label: 'Cek IP & Lokasi', icon: Globe },
+      { to: '/dev/user-agent', label: 'Cek User Agent', icon: Smartphone },
     ]
   },
   {
@@ -87,10 +95,10 @@ const menuData = [
     bgActive: 'bg-amber-100 text-amber-700',
     dotColor: 'bg-amber-400',
     items: [
-      { to: '/calc/scientific', label: 'Kalkulator Saintifik' },
-      { to: '/calc/binary', label: 'Kalkulator Biner' },
-      { to: '/calc/hex', label: 'Kalkulator Hex' },
-      { to: '/calc/base-conv', label: 'Konverter Basis' },
+      { to: '/calc/scientific', label: 'Kalkulator Saintifik', icon: Calculator },
+      { to: '/calc/binary', label: 'Kalkulator Biner', icon: Binary },
+      { to: '/calc/hex', label: 'Kalkulator Hex', icon: Hash },
+      { to: '/calc/base-conv', label: 'Konverter Basis', icon: ArrowRightLeft },
     ]
   },
   {
@@ -102,18 +110,21 @@ const menuData = [
     bgActive: 'bg-cyan-100 text-cyan-700',
     dotColor: 'bg-cyan-400',
     items: [
-      { to: '/gen/qr-text', label: 'QR Code Generator' },
-      { to: '/gen/password', label: 'Password Generator' },
-      { to: '/gen/random-num', label: 'Acak Angka' },
-      { to: '/gen/team-maker', label: 'Buat Tim' },
-      { to: '/gen/spinner', label: 'Roda Putar' },
+      { to: '/gen/qr-text', label: 'QR Code Generator', icon: QrCode },
+      { to: '/gen/password', label: 'Password Generator', icon: Key },
+      { to: '/gen/random-num', label: 'Acak Angka', icon: ListOrdered },
+      { to: '/gen/team-maker', label: 'Buat Tim', icon: Users },
+      { to: '/gen/spinner', label: 'Roda Putar', icon: RotateCw },
     ]
   }
 ];
 
 function CategoryGroup({ group }) {
   const location = useLocation();
-  const hasActive = group.items.some(item => location.pathname === item.to);
+  const { lang } = useParams();
+  
+  // Calculate full route for comparison
+  const hasActive = group.items.some(item => location.pathname === `/${lang}${item.to}`);
   const [open, setOpen] = useState(hasActive);
   const Icon = group.icon;
 
@@ -134,12 +145,13 @@ function CategoryGroup({ group }) {
       {open && (
         <div className="ml-[18px] pl-4 border-l-2 border-gray-100 mt-1 space-y-0.5">
           {group.items.map(item => {
-            const isActive = location.pathname === item.to;
+            const targetRoute = `/${lang}${item.to}`;
+            const isActive = location.pathname === targetRoute;
             return (
               <Link
                 key={item.to}
-                to={item.to}
-                className={`block px-3 py-[7px] text-[13px] rounded-lg transition-all duration-150 relative
+                to={targetRoute}
+                className={`flex items-center gap-2.5 px-3 py-[7px] text-[13px] rounded-lg transition-all duration-150 relative
                   ${isActive
                     ? `${group.bgActive} font-semibold shadow-sm`
                     : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
@@ -148,7 +160,8 @@ function CategoryGroup({ group }) {
                 {isActive && (
                   <span className={`absolute left-[-18px] top-1/2 -translate-y-1/2 w-[6px] h-[6px] rounded-full ${group.dotColor} shadow-sm`} />
                 )}
-                {item.label}
+                {item.icon && <item.icon size={14} className={isActive ? group.textColor : 'text-gray-400 opacity-80'} />}
+                <span className="truncate">{item.label}</span>
               </Link>
             );
           })}
@@ -158,19 +171,25 @@ function CategoryGroup({ group }) {
   );
 }
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen, setIsOpen }) {
+  const { lang } = useParams();
+  
   return (
-    <aside className="w-[260px] bg-white border-r border-gray-200/80 hidden md:flex flex-col h-full shrink-0">
+    <aside className={`fixed inset-y-0 left-0 z-50 w-[260px] bg-white border-r border-gray-200/80 flex flex-col h-full shrink-0 transition-transform duration-300 md:relative md:translate-x-0 ${isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}>
       {/* Logo */}
-      <Link to="/" className="block px-5 py-5 border-b border-gray-100">
+      <Link to={`/${lang}`} className="block px-5 py-5 border-b border-gray-100 group">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-md shadow-blue-200">
-            <Wrench size={18} className="text-white" />
+          <div className="w-10 h-10 flex items-center justify-center shrink-0">
+            <img src={logoImg} alt="Toolday Logo" className="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform" />
           </div>
-          <div>
+          <div className="flex-1">
             <h1 className="text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent leading-tight">Toolday</h1>
             <p className="text-[10px] text-gray-400 font-medium tracking-wide">ALL-IN-ONE UTILITY</p>
           </div>
+          {/* Mobile close button */}
+          <button onClick={() => setIsOpen(false)} className="md:hidden p-1.5 text-gray-400 hover:bg-gray-100 rounded-lg">
+            <X size={18} />
+          </button>
         </div>
       </Link>
 

@@ -35,8 +35,8 @@ export default function BaseConverter() {
 
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="text-2xl font-bold mb-2 text-gray-800">Konverter Basis Angka</h1>
-      <p className="text-gray-500 mb-6">Konversi angka antar basis (Biner, Oktal, Desimal, Heksadesimal) secara instan.</p>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Konverter Basis Angka (Base Converter)</h1>
+      <p className="text-gray-500 mb-6">Ubah angka antar basis numerik dengan mudah: Desimal (10), Biner (2), Oktal (8), dan Hexadesimal (16).</p>
 
       <div className="bg-white p-6 rounded-2xl shadow border space-y-4">
         <div>

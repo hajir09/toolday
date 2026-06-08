@@ -16,7 +16,8 @@ export default function ScientificCalc() {
 
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Scientific Calculator</h1>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">Kalkulator Ilmiah (Scientific Calculator) Online</h1>
+      <p className="text-gray-500 mb-6">Kalkulator ilmiah gratis dengan fungsi matematika lanjutan seperti sin, cos, tan, logaritma, akar, dan pangkat.</p>
       <div className="bg-navy-900 p-6 rounded-2xl shadow-xl">
         <div className="bg-white p-4 rounded-xl mb-4 text-right">
           <div className="text-gray-500 text-sm h-5">{expression}</div>

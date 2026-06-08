@@ -18,7 +18,8 @@ export default function JsonPreview() {
 
   return (
     <div className="max-w-6xl mx-auto h-full flex flex-col">
-      <h1 className="text-2xl font-bold mb-4">JSON Formatter</h1>
+      <h1 className="text-2xl font-bold mb-2 text-gray-800">JSON Formatter & Validator Online</h1>
+      <p className="text-gray-500 mb-6">Format, validasi, dan percantik (beautify) data JSON Anda agar mudah dibaca dan dianalisis.</p>
       <div className="flex-1 flex gap-4">
         <div className="flex-1 flex flex-col">
           <textarea
